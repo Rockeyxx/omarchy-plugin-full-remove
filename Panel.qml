@@ -93,6 +93,12 @@ Item {
     else close()
   }
 
+  function cancelAndClose() {
+    confirming = ""
+    Quickshell.execDetached(Model.backendArgv(pluginDir, "cancel", []))
+    hideNow()
+  }
+
   function runActive() { return !!runState && !runState.finished }
 
   function resetToSelect() {
@@ -310,7 +316,9 @@ Item {
       }
       var gone = ids.filter(function(i) { return !inst[i] }).map(function(i) { return i.replace(/^[^:]*:/, "").replace(/^.*\//, "") })
       var hasLeft = root.plan && root.plan.leftovers && root.plan.leftovers.length
-      root.notice = (root.notice ? root.notice + " " : "") + "Removed: " + gone.join(", ") + "." + (hasLeft ? "" : " No leftovers found.")
+      var leftNote = !root.plan ? " Reopen scan to check leftovers (panel was closed during removal)."
+        : hasLeft ? "" : " No leftovers found."
+      root.notice = (root.notice ? root.notice + " " : "") + "Removed: " + gone.join(", ") + "." + leftNote
       root.step = hasLeft ? "leftovers" : "cleanupLoad"
       if (root.step === "cleanupLoad") root.loadCleanup()
     })
@@ -724,7 +732,7 @@ Item {
                 onClicked: {
                   if (root.confirming === "delete") root.deleteLeftovers()
                   else if (root.confirming === "empty") root.emptyTrashed()
-                  else { root.confirming = ""; root.call("cancel", [], function() {}); root.hideNow() }
+                  else root.cancelAndClose()
                 }
               }
             }

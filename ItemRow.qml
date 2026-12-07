@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One row: checkbox, name, details, tag, size, optional "Open folder".
@@ -26,9 +27,9 @@ Item {
 
   Rectangle {
     anchors.fill: parent
-    color: row.current ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.14)
-      : hover.containsMouse ? Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.06) : "transparent"
-    border.color: row.current ? Color.accent : "transparent"
+    color: row.current ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.14)
+      : hover.containsMouse ? Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.06) : "transparent"
+    border.color: row.current ? Commons.Color.accent : "transparent"
     border.width: row.current ? 1 : 0
     radius: Style.cornerRadius
   }
@@ -55,7 +56,7 @@ Item {
       visible: row.showCheck
       text: row.checked ? "󰄲" : "󰄱"
       textFormat: Text.PlainText
-      color: row.checked ? Color.accent : Color.muted
+      color: row.checked ? Commons.Color.accent : Commons.Color.muted
       font.family: Style.font.family
       font.pixelSize: Style.font.heading
     }
@@ -69,7 +70,7 @@ Item {
         text: row.primary
         textFormat: Text.PlainText
         elide: Text.ElideMiddle
-        color: row.warn ? Color.urgent : Color.foreground
+        color: row.warn ? Commons.Color.urgent : Commons.Color.foreground
         font.family: Style.font.family
         font.pixelSize: Style.font.body
       }
@@ -80,7 +81,7 @@ Item {
         text: row.secondary
         textFormat: Text.PlainText
         elide: Text.ElideRight
-        color: Color.muted
+        color: Commons.Color.muted
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
       }
@@ -90,7 +91,7 @@ Item {
       visible: row.tag !== ""
       text: row.tag
       textFormat: Text.PlainText
-      color: row.tag === "maybe" ? Color.urgent : Color.muted
+      color: row.tag === "maybe" ? Commons.Color.urgent : Commons.Color.muted
       font.family: Style.font.family
       font.pixelSize: Style.font.bodySmall
     }
@@ -99,7 +100,7 @@ Item {
       visible: row.sizeText !== ""
       text: row.sizeText
       textFormat: Text.PlainText
-      color: Color.muted
+      color: Commons.Color.muted
       font.family: Style.font.family
       font.pixelSize: Style.font.bodySmall
       Layout.preferredWidth: Style.space(72)

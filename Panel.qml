@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -445,8 +446,8 @@ Item {
         width: Math.min(Style.space(960), parent.width - Style.space(32))
         height: Math.min(Style.space(680), parent.height - Style.space(32))
         // opaque: the theme's popup color can be translucent, which makes long lists hard to read
-        color: Qt.rgba(Color.popups.background.r, Color.popups.background.g, Color.popups.background.b, 1)
-        border.color: Color.popups.border
+        color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, 1)
+        border.color: Commons.Color.popups.border
         border.width: Math.max(1, Style.normalBorderWidth)
         radius: Style.cornerRadius
 
@@ -464,7 +465,7 @@ Item {
             Text {
               text: "Full Remove"
               textFormat: Text.PlainText
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.heading
               font.bold: true
@@ -474,7 +475,7 @@ Item {
               text: ({ select: "1 · Choose apps", review: "2 · Review", running: "2 · Removing", leftovers: "3 · Leftovers",
                        cleanup: "4 · Cleanup", cleanupLoad: "4 · Cleanup", done: "Done", report: "Scan only · nothing was changed" })[root.step] || ""
               textFormat: Text.PlainText
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: Style.font.family
               font.pixelSize: Style.font.body
             }
@@ -494,7 +495,7 @@ Item {
             visible: root.step === "select" && !root.scanOnly && root.helper.installed !== undefined && !root.helperOk
             wrapMode: Text.Wrap
             textFormat: Text.PlainText
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: Style.font.family
             font.pixelSize: Style.font.bodySmall
             text: !root.helper.installed
@@ -508,7 +509,7 @@ Item {
             visible: root.error !== "" || root.notice !== "" || root.busy !== ""
             wrapMode: Text.Wrap
             textFormat: Text.PlainText
-            color: root.error !== "" ? Color.urgent : Color.popups.text
+            color: root.error !== "" ? Commons.Color.urgent : Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.bodySmall
             text: root.error || root.busy || root.notice
@@ -545,7 +546,7 @@ Item {
             Text {
               visible: root.loadingList || (root.tab === "dev" && root.devMissing.length > 0)
               textFormat: Text.PlainText
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
               text: root.loadingList ? "Loading installed apps…" : "Not found: " + root.devMissing.join(", ")
@@ -592,7 +593,7 @@ Item {
               width: ListView.view.width
               wrapMode: Text.WrapAnywhere
               textFormat: Text.PlainText
-              color: modelData.kind === "warn" ? Color.urgent : modelData.kind === "head" ? Color.popups.text : Color.muted
+              color: modelData.kind === "warn" ? Commons.Color.urgent : modelData.kind === "head" ? Commons.Color.popups.text : Commons.Color.muted
               font.family: modelData.kind === "cmd" ? "monospace" : Style.font.family
               font.bold: modelData.kind === "head"
               font.pixelSize: modelData.kind === "head" ? Style.font.body : Style.font.bodySmall
@@ -613,7 +614,7 @@ Item {
               width: parent.width
               wrapMode: Text.WrapAnywhere
               textFormat: Text.PlainText
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: "monospace"
               font.pixelSize: Style.font.bodySmall
               text: root.logText || "Waiting for the runner… (a password prompt may appear)"
@@ -654,7 +655,7 @@ Item {
               Layout.fillWidth: true
               wrapMode: Text.Wrap
               textFormat: Text.PlainText
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
               text: "Orphans are packages nothing needs any more. The runtime list is approximate; flatpak refuses to remove a runtime an app still needs."
@@ -687,7 +688,7 @@ Item {
             Layout.fillHeight: true
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             text: "Finished." + (root.trashed.length ? " " + root.trashed.length + " item(s) are in the Trash." : "")
@@ -698,7 +699,7 @@ Item {
             visible: root.confirming !== ""
             Layout.fillWidth: true
             implicitHeight: confirmRow.implicitHeight + Style.space(16)
-            color: Qt.rgba(Color.urgent.r, Color.urgent.g, Color.urgent.b, 0.15)
+            color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.15)
             radius: Style.cornerRadius
             RowLayout {
               id: confirmRow
@@ -708,7 +709,7 @@ Item {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.bodySmall
                 text: root.confirming === "delete" ? "Permanently delete " + root.tickedLeftovers().length + " item(s)? This skips the Trash and cannot be undone."
@@ -719,7 +720,7 @@ Item {
               Button {
                 text: root.confirming === "close" ? "Close and cancel the rest" : "Delete permanently"
                 bordered: true
-                foreground: Color.urgent
+                foreground: Commons.Color.urgent
                 onClicked: {
                   if (root.confirming === "delete") root.deleteLeftovers()
                   else if (root.confirming === "empty") root.emptyTrashed()
@@ -737,7 +738,7 @@ Item {
               Layout.fillWidth: true
               elide: Text.ElideRight
               textFormat: Text.PlainText
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
               text: root.confirming !== "" ? "Esc cancel"
@@ -787,7 +788,7 @@ Item {
               visible: root.step === "leftovers"
               enabled: root.tickedLeftovers().length > 0
               text: "Delete permanently…"; bordered: true
-              foreground: Color.urgent
+              foreground: Commons.Color.urgent
               onClicked: root.confirming = "delete"
             }
             Button {
@@ -810,7 +811,7 @@ Item {
             Button {
               visible: root.step === "done" && root.trashed.length > 0
               text: "Empty this run's items from Trash…"; bordered: true
-              foreground: Color.urgent
+              foreground: Commons.Color.urgent
               onClicked: root.confirming = "empty"
             }
             Button {
